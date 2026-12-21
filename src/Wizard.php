@@ -189,7 +189,6 @@ class Wizard extends Component implements IWizard
 				$this->getStepCounter()->previousStep();
 			} while ($this->isStepSkipped($this->getCurrentStep()));
 		} elseif ($form->isValid()) {
-			/* @phpstan-ignore-next-line $form->getValues('array') always returns an array */
 			$this->getSection()->setStepValues($this->getCurrentStep(), $form->getValues('array'));
 
 			if ($submitName === self::NEXT_SUBMIT_NAME) {
