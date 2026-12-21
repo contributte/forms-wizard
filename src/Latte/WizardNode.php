@@ -5,7 +5,6 @@ namespace Contributte\FormWizard\Latte;
 use Contributte\FormWizard\Facade;
 use Contributte\FormWizard\IWizard;
 use Generator;
-use Latte\Compiler\NodeHelpers;
 use Latte\Compiler\Nodes\AreaNode;
 use Latte\Compiler\Nodes\Php\ExpressionNode;
 use Latte\Compiler\Nodes\StatementNode;
@@ -52,7 +51,7 @@ final class WizardNode extends StatementNode
 	public static function toValue(ExpressionNode $args): mixed
 	{
 		try {
-			return NodeHelpers::toValue($args, constants: true);
+			return $args->toValue(constants: true);
 		} catch (\InvalidArgumentException) {
 			return null;
 		}
