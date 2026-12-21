@@ -48,29 +48,17 @@ final class WizardNode extends StatementNode
 		return new Facade($component);
 	}
 
-	public static function toValue(ExpressionNode $args): mixed
-	{
-		try {
-			return $args->toValue(constants: true);
-		} catch (\InvalidArgumentException) {
-			return null;
-		}
-	}
-
 	public function print(PrintContext $context): string
 	{
-		$nameValue = self::toValue($this->name);
-		$componentGetter = '$this->global->uiControl->getComponent("' . $nameValue . '")';
-		// variable : getter
-		$wizardGetter = $nameValue[0] === '$' ? sprintf('is_object(%s) ? %s : %s', $nameValue, $nameValue, $componentGetter) : $componentGetter;
-
 		return $context->format(
-			'$wizard = %raw::createFacade(%raw);'
+			'$wizardArgument = %node;'
+			. "\n"
+			. '$wizard = %raw::createFacade(is_object($wizardArgument) ? $wizardArgument : $this->global->uiControl->getComponent($wizardArgument));'
 			. "\n"
 			. ' %line %node ' // content
 			. "\n\n",
+			$this->name,
 			self::class,
-			$wizardGetter,
 			$this->position,
 			$this->content
 		);
