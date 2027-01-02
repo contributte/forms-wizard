@@ -2,7 +2,7 @@
 
 <p align=center>
   <a href="https://github.com/contributte/forms-wizard/actions"><img src="https://badgen.net/github/checks/contributte/forms-wizard/master"></a>
-  <a href="https://coveralls.io/r/contributte/forms-wizard"><img src="https://badgen.net/coveralls/c/github/contributte/forms-wizard"></a>
+  <a href="https://codecov.io/gh/contributte/forms-wizard"><img src="https://badgen.net/codecov/c/github/contributte/forms-wizard"></a>
   <a href="https://packagist.org/packages/contributte/forms-wizard"><img src="https://badgen.net/packagist/dm/contributte/forms-wizard"></a>
   <a href="https://packagist.org/packages/contributte/forms-wizard"><img src="https://badgen.net/packagist/v/contributte/forms-wizard"></a>
 </p>
